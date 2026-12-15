@@ -55,9 +55,3 @@ Python is copyrighted, but may be used and copied freely as long as the
 copyright notice is kept. The full notice is in [`LICENSE`](LICENSE).
 Python does not depend on the GNU GPL. Interfaces to some GNU code exist
 but are optional, and no GNU code is distributed with Python.
-
-## Mailing lists and community
-
-- PythonMac Special Interest Group: http://www.python.org/sigs/pythonmac-sig/
-- comp.lang.python newsgroup and mailing list: see http://www.python.org/psa/MailingLists.html
-- Python web site: http://www.python.org/
