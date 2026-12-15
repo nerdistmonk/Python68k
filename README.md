@@ -1,5 +1,7 @@
 # Python 1.5.2c1 for Classic Mac OS
 
+# NOTE: NOT READY FOR USE - SEE the plan.md below for progress reports on conversion to retro68
+
 This tree is the Python 1.5.2c1 source distribution (released April 8, 1999),
 targeting **classic Mac OS**. It does not include the Unix autoconf build
 system (`configure`, `Makefile.in`) or the Windows/PC port.
