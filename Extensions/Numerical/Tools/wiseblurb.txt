@@ -1,0 +1,1 @@
+NumPy Version 1.9 (LLNLDistribution Release 9)January 19, 1999Distributed as a public service by Lawrence Livermore National Laboratory.See README.htm for release notes. During this installation, choose the "Runtime" distribution unless you intend to make your own C extensions that use Numerical Python.
