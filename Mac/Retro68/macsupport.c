@@ -67,10 +67,6 @@ char *PyMac_StrError(int err)
 #define PY_MAC_LIBDIR ":Lib"
 #endif
 
-char *Py_GetPath(void)
-{
-	return PY_MAC_LIBDIR;
-}
 
 char *Py_GetPrefix(void)
 {

@@ -6,6 +6,7 @@
 #include <errno.h>
 #include <time.h>
 #include <Files.h>
+#include <Processes.h>
 #include <sys/stat.h>
 #include "Python.h"
 #include "utime.h"
@@ -137,27 +138,18 @@ int closedir(DIR *dir)
 	return 0;
 }
 
-/* The current directory as a Mac path: "Volume:Folder:Subfolder:". */
-char *getcwd(char *buf, size_t size)
+/* Write the Mac path of a folder, "Volume:Folder:Subfolder:", into buf. */
+static char *mac_dir_path(short vref, long dirid, char *buf, size_t size)
 {
-	WDPBRec wd;
 	VolumeParam vp;
 	Str255 vname;
 	char parts[64][MAXNAMLEN + 1];
 	int n = 0, i;
-	long dirid;
-	size_t len = 0;
-
-	memset(&wd, 0, sizeof(wd));
-	if (PBHGetVolSync(&wd) != noErr) {
-		errno = ENOENT;
-		return NULL;
-	}
-	dirid = wd.ioWDDirID;
+	size_t len;
 
 	memset(&vp, 0, sizeof(vp));
 	vp.ioNamePtr = vname;
-	vp.ioVRefNum = wd.ioWDVRefNum;
+	vp.ioVRefNum = vref;
 	vp.ioVolIndex = -1;
 	if (PBGetVInfoSync((ParmBlkPtr)&vp) != noErr) {
 		errno = ENOENT;
@@ -170,7 +162,7 @@ char *getcwd(char *buf, size_t size)
 
 		memset(&pb, 0, sizeof(pb));
 		pb.dirInfo.ioNamePtr = nm;
-		pb.dirInfo.ioVRefNum = wd.ioWDVRefNum;
+		pb.dirInfo.ioVRefNum = vref;
 		pb.dirInfo.ioDrDirID = dirid;
 		pb.dirInfo.ioFDirIndex = -1;
 		if (PBGetCatInfoSync(&pb) != noErr) {
@@ -201,6 +193,40 @@ char *getcwd(char *buf, size_t size)
 	}
 	buf[len] = '\0';
 	return buf;
+}
+
+/* The current directory as a Mac path. */
+char *getcwd(char *buf, size_t size)
+{
+	WDPBRec wd;
+
+	memset(&wd, 0, sizeof(wd));
+	if (PBHGetVolSync(&wd) != noErr) {
+		errno = ENOENT;
+		return NULL;
+	}
+	return mac_dir_path(wd.ioWDVRefNum, wd.ioWDDirID, buf, size);
+}
+
+/* Python's library directory: "Lib:" inside the folder that holds the
+   application. Falls back to PY_MAC_LIBDIR if the application is unknown. */
+char *Py_GetPath(void)
+{
+	static char path[256];
+	ProcessSerialNumber psn;
+	ProcessInfoRec info;
+	FSSpec app;
+
+	GetCurrentProcess(&psn);
+	memset(&info, 0, sizeof(info));
+	info.processInfoLength = sizeof(info);
+	info.processAppSpec = &app;
+	if (GetProcessInformation(&psn, &info) != noErr)
+		return PY_MAC_LIBDIR;
+	if (mac_dir_path(app.vRefNum, app.parID, path, sizeof(path) - 4) == NULL)
+		return PY_MAC_LIBDIR;
+	strcat(path, "Lib:");
+	return path;
 }
 
 int lstat(const char *path, struct stat *buf)

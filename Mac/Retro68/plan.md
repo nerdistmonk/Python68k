@@ -47,9 +47,9 @@ Verified facts that the plan depends on:
 
 ### 2. Path and startup configuration
 
-- `PY_MAC_LIBDIR` is a CMake cache variable defaulting to `Unix:Python152:Lib`. Decide how
-  a deployed app finds `Lib` (fixed path, path relative to the application, or
-  preference file).
+- Done: `Py_GetPath` returns `Lib:` inside the folder that holds the application
+  (found through the Process Manager). `PY_MAC_LIBDIR` is only a fallback. Deploy the
+  app next to `Lib`, for example `Unix:Python152:PythonR68` beside `Unix:Python152:Lib:`.
 - `Py_GetPrefix`, `Py_GetExecPrefix`, and `Py_GetProgramFullPath` return placeholders.
   Replace them if any module needs them.
 - Decide where the CR-to-LF conversion of `Lib` happens (deployment script versus a
@@ -134,4 +134,5 @@ Replace each stub with a real implementation, or document why it stays a stub:
 
 Deploy: copy `python.bin` through `mkshared.py` (even-length resource fork, metadata in
 `.macos/meta/.rsrc/`) into the shared folder, copy `Lib` with CR converted to LF, then
-`LAUNCH:Unix:<name>` through AppleBridge.
+`LAUNCH:Unix:<name>` through AppleBridge. The app must sit beside `Lib`, because it finds
+`Lib` from its own folder (store its metadata under `.macos/meta/<folder>/`).
