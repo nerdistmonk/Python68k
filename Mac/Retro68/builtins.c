@@ -10,6 +10,9 @@ extern void initmath(void);
 extern void initbinascii(void);
 extern void initoperator(void);
 extern void initmd5(void);
+extern void initarray(void);
+extern void initcStringIO(void);
+extern void initcmath(void);
 
 struct _inittab _PyImport_Inittab[] = {
 	{"posix", initposix},
@@ -20,5 +23,8 @@ struct _inittab _PyImport_Inittab[] = {
 	{"binascii", initbinascii},
 	{"operator", initoperator},
 	{"md5", initmd5},
+	{"array", initarray},
+	{"cStringIO", initcStringIO},
+	{"cmath", initcmath},
 	{0, 0}
 };

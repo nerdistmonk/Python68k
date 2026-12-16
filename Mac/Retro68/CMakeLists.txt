@@ -76,6 +76,9 @@ set(PY_CORE_SOURCES
     ${PY}/Modules/operator.c
     ${PY}/Modules/md5module.c
     ${PY}/Modules/md5c.c
+    ${PY}/Modules/arraymodule.c
+    ${PY}/Modules/cStringIO.c
+    ${PY}/Modules/cmathmodule.c
     ${PY}/Python/dup2.c
     ${PY}/Mac/Compat/chdir.c
     ${PY}/Mac/Compat/mkdir.c
