@@ -116,8 +116,29 @@ Deploy to the shared folder:
 3. Copy `Mac/Lib/MACFS.py` into `Lib` (LF). Needed by `tempfile`, `py_compile`, `binhex`.
 4. Launch through AppleBridge: `LAUNCH:Unix:Python152:PythonR68`.
 
-The deploy scripts (`mkshared.py`, `stage_inside.py`, `crlf2lf.py`, `runtests2.py`) are
-in the session workspace, not the repo. Add them to the repo if kept.
+Deploy helpers are in `tools/` (`mkshared.py`, `stage_inside.py`, `crlf2lf.py`,
+`stage_dnr.py` for a single app, `macbinary.py`, `ab.py` and `snap.py` for the
+AppleBridge client). `stage_dnr.py` takes `<app.bin> <folder> <name>`.
+
+## Testing on the emulator
+
+- Start Basilisk68k with the Quadra 650 config (`/root/work/vm/prefs`), then start the
+  AppleBridge host server. Shut the guest down through the bridge `SHUTDOWN` verb or
+  Special > Shut Down, never by killing the emulator.
+- Bridge verbs use `VERB:path` form, for example `LISTDIR:Unix:Python152:`,
+  `LAUNCH:Unix:Python152:PythonR68`, `READFILE:Unix:Python152:file`. Results come back
+  MacBinary-encoded and base64; decode with `tools/macbinary.py`.
+- Console input: `KEY:` takes an ASCII code, so Return is `KEY:13` (not 36 or 76).
+  `TYPE:` drops characters on long strings. Send one character per `TYPE:` call with a
+  short pause, then `KEY:13`. Keep commands short, for example put a test in
+  `Python152:Lib` and run `import sockt_tcp_udp`.
+- Socket tests: run `tests/host_echo.py` on the host (TCP 7777, UDP 7778; the guest
+  reaches it at 10.0.2.2). Copy `tests/sockt_tcp_udp.py` and `tests/sockt_listen.py` into
+  `Lib`, then import them. Results are written to `Unix:Python152:sock_out*.txt`.
+- Regression: `tests/runtests2.py` runs each `Lib/test` module (35 of 36 pass; `test_gzip`
+  needs zlib and is not in the reference).
+- The guest DNS server is 10.0.2.3 via DHCP. Lookups of public names fail in this sandbox
+  because the host cannot resolve them either; numeric addresses work.
 
 ## Housekeeping
 
