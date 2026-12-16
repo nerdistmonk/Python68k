@@ -33,6 +33,8 @@ extern void initDlg(void);
 extern void initCtl(void);
 extern void initRes(void);
 extern void initpcre(void);
+extern void initsocket(void);
+extern void initselect(void);
 extern void initerrno(void);
 extern void initnew(void);
 extern void initsha(void);
@@ -70,6 +72,8 @@ struct _inittab _PyImport_Inittab[] = {
 	{"Ctl", initCtl},
 	{"Res", initRes},
 	{"pcre", initpcre},
+	{"socket", initsocket},
+	{"select", initselect},
 	{"errno", initerrno},
 	{"new", initnew},
 	{"sha", initsha},

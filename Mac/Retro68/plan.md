@@ -70,9 +70,22 @@ Done (13 of 15): `imp`, `parser`, `gestalt`, `soundex`, `audioop`, `imageop`, `r
 `Qd`, `Win`, `Menu`, `Dlg`, `Ctl`, `Res`. Each builds warning-free and was smoke-tested
 on the Mac.
 
-Remaining (2 of 15): `socket` and `select`. The reference uses GUSI over MacTCP or
-OpenTransport. Retro68 provides neither a BSD socket API nor GUSI, so this needs a
-socket shim on top of one of the transports. This is the largest remaining item.
+Done (15 of 15 with sockets): `socket` and `select` are built on MacTCP. The OpenTransport
+route was dropped because its archives need CodeWarrior runtime symbols Retro68 lacks.
+
+- `Mac/Retro68/socket/macsocket.c` provides the BSD calls over the MacTCP `.IPP` driver
+  (TCP via TCPActiveOpen/TCPSend/TCPRcv, listeners via an async TCPPassiveOpen, UDP via
+  UDPCreate/UDPWrite/UDPRead). Name lookups go through the installed domain name resolver
+  (`MacTCP DNR`, StrToAddr).
+- `Mac/Retro68/socket/include` holds the BSD header shims. `macsocket_compat.h` is
+  force-included into `socketmodule.c` and `selectmodule.c` only.
+- Smoke-tested on the emulated Quadra: TCP client, UDP sendto/recvfrom, select on sockets,
+  listen/accept on loopback, and gethostbyname (numeric and DNR lookups).
+
+Known limits: `gethostbyaddr` returns not-found; connect is always blocking; select does not
+report non-socket descriptors; a UDP socket becomes readable only on datagram arrival, so a
+datagram that was queued before the last read may not wake select; a connection arriving
+between accept and the next listen is not queued.
 
 ## Not built-ins (extensions, decided after the built-ins)
 
