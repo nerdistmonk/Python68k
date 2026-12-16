@@ -24,8 +24,12 @@
 #define HAVE_STRERROR 1
 #define HAVE_STRDUP 1
 #define HAVE_STRFTIME 1
+#define HAVE_CLOCK 1
 #define HAVE_MKTIME 1
 #define CHECK_IMPORT_CASE 1
+
+/* The Mac module is "mac", so os.py selects macpath (colon paths). */
+#define MAC_POSIX_MODULE_NAME "mac"
 #define NO_DYNAMIC_LINK 1
 
 /* Classic Mac hooks provided by macsupport.c */

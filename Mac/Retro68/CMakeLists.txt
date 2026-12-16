@@ -83,6 +83,28 @@ set(PY_CORE_SOURCES
     ${PY}/Modules/regexpr.c
     ${PY}/Modules/rotormodule.c
     ${PY}/Modules/cPickle.c
+    ${PY}/Modules/pcremodule.c
+    ${PY}/Modules/pypcre.c
+    ${PY}/Modules/errnomodule.c
+    ${PY}/Modules/newmodule.c
+    ${PY}/Modules/shamodule.c
+    ${PY}/Modules/timingmodule.c
+    ${PY}/Modules/parsermodule.c
+    ${PY}/Mac/Modules/gestaltmodule.c
+    ${PY}/Mac/Modules/macosmodule.c
+    ${PY}/Modules/soundex.c
+    ${PY}/Modules/audioop.c
+    ${PY}/Modules/imageop.c
+    ${PY}/Modules/rgbimgmodule.c
+    ${PY}/Mac/Modules/qd/Qdmodule.c
+    ${PY}/Mac/Modules/win/Winmodule.c
+    ${PY}/Mac/Modules/menu/Menumodule.c
+    ${PY}/Mac/Modules/dlg/Dlgmodule.c
+    ${PY}/Mac/Modules/ctl/Ctlmodule.c
+    ${PY}/Mac/Modules/res/Resmodule.c
+    ${PY}/Mac/Modules/macfsmodule.c
+    ${PY}/Mac/Python/getapplbycreator.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/macargs.c
     ${PY}/Python/dup2.c
     ${PY}/Mac/Compat/chdir.c
     ${PY}/Mac/Compat/mkdir.c

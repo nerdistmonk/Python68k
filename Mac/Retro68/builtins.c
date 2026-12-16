@@ -17,9 +17,29 @@ extern void initregex(void);
 extern void initrotor(void);
 extern void initcPickle(void);
 extern void PyMarshal_Init(void);
+extern void initmacfs(void);
+extern void initMacOS(void);
+extern void initimp(void);
+extern void initparser(void);
+extern void initgestalt(void);
+extern void initsoundex(void);
+extern void initaudioop(void);
+extern void initimageop(void);
+extern void initrgbimg(void);
+extern void initQd(void);
+extern void initWin(void);
+extern void initMenu(void);
+extern void initDlg(void);
+extern void initCtl(void);
+extern void initRes(void);
+extern void initpcre(void);
+extern void initerrno(void);
+extern void initnew(void);
+extern void initsha(void);
+extern void inittiming(void);
 
 struct _inittab _PyImport_Inittab[] = {
-	{"posix", initposix},
+	{"mac", initposix},
 	{"time", inittime},
 	{"strop", initstrop},
 	{"struct", initstruct},
@@ -34,5 +54,25 @@ struct _inittab _PyImport_Inittab[] = {
 	{"rotor", initrotor},
 	{"cPickle", initcPickle},
 	{"marshal", PyMarshal_Init},
+	{"macfs", initmacfs},
+	{"MacOS", initMacOS},
+	{"imp", initimp},
+	{"parser", initparser},
+	{"gestalt", initgestalt},
+	{"soundex", initsoundex},
+	{"audioop", initaudioop},
+	{"imageop", initimageop},
+	{"rgbimg", initrgbimg},
+	{"Qd", initQd},
+	{"Win", initWin},
+	{"Menu", initMenu},
+	{"Dlg", initDlg},
+	{"Ctl", initCtl},
+	{"Res", initRes},
+	{"pcre", initpcre},
+	{"errno", initerrno},
+	{"new", initnew},
+	{"sha", initsha},
+	{"timing", inittiming},
 	{0, 0}
 };
