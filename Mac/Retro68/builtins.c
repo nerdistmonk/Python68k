@@ -13,6 +13,10 @@ extern void initmd5(void);
 extern void initarray(void);
 extern void initcStringIO(void);
 extern void initcmath(void);
+extern void initregex(void);
+extern void initrotor(void);
+extern void initcPickle(void);
+extern void PyMarshal_Init(void);
 
 struct _inittab _PyImport_Inittab[] = {
 	{"posix", initposix},
@@ -26,5 +30,9 @@ struct _inittab _PyImport_Inittab[] = {
 	{"array", initarray},
 	{"cStringIO", initcStringIO},
 	{"cmath", initcmath},
+	{"regex", initregex},
+	{"rotor", initrotor},
+	{"cPickle", initcPickle},
+	{"marshal", PyMarshal_Init},
 	{0, 0}
 };

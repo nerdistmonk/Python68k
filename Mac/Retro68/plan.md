@@ -62,8 +62,9 @@ Enable only modules that need nothing beyond the core and Retro68's libc/libm. C
 in order:
 
 - Built so far (all tested on the emulator): `posix`, `time`, `strop`, `struct`, `math`,
-  `binascii`, `operator`, `md5`, `array`, `cmath`, `cStringIO` (smoke test only; no 1.5.2 test file).
-- Still to decide: `regex`/`regexpr`, `rotor`, `gc`, `cPickle`. Each needs a check for extra dependencies before enabling.
+  `binascii`, `operator`, `md5`, `array`, `cmath`, `cStringIO` (smoke test only; no 1.5.2 test file),
+  `regex`, `rotor`, `cPickle`, and `marshal`.
+- `gc` does not exist in Python 1.5.2, so it is not a candidate.
 - Exclude GUSI, Tk, gdbm, zlib, JPEG, and the QuickDraw/Toolbox modules for now.
 
 Each module: add to `builtins.c`'s table, add its source to `CMakeLists.txt`, build with
@@ -100,6 +101,8 @@ Replace each stub with a real implementation, or document why it stays a stub:
   - `test_struct`: PASS (after building `struct`)
   - `test_math`, `test_binascii`, `test_operator`, `test_md5`: PASS (after building those modules)
   - `test_array`, `test_cmath`: PASS
+  - `test_regex`, `test_rotor`, `test_cpickle`: PASS
+  - `test_pickle`: PASS (after registering `marshal`, which the core already provides)
 - Keep a short log of each test result in this file.
 - Measure memory use and speed on the emulated Quadra 650 (cpulimit matches the
   hardware).

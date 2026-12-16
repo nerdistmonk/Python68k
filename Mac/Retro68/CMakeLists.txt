@@ -79,6 +79,10 @@ set(PY_CORE_SOURCES
     ${PY}/Modules/arraymodule.c
     ${PY}/Modules/cStringIO.c
     ${PY}/Modules/cmathmodule.c
+    ${PY}/Modules/regexmodule.c
+    ${PY}/Modules/regexpr.c
+    ${PY}/Modules/rotormodule.c
+    ${PY}/Modules/cPickle.c
     ${PY}/Python/dup2.c
     ${PY}/Mac/Compat/chdir.c
     ${PY}/Mac/Compat/mkdir.c
