@@ -68,6 +68,9 @@ set(PY_CORE_SOURCES
     ${PY}/Python/frozen.c
     ${PY}/Modules/getbuildinfo.c
     ${PY}/Modules/posixmodule.c
+    ${PY}/Modules/timemodule.c
+    ${PY}/Modules/stropmodule.c
+    ${PY}/Modules/structmodule.c
     ${PY}/Python/dup2.c
     ${PY}/Mac/Compat/chdir.c
     ${PY}/Mac/Compat/mkdir.c

@@ -90,8 +90,14 @@ Replace each stub with a real implementation, or document why it stays a stub:
 
 ### 6. Tests and verification
 
-- Run `Lib/test` regression tests for the enabled modules, starting with `test_types`,
-  `test_string`, `test_long`, `test_int`, `test_float`, and `test_exceptions`.
+- Run `Lib/test` regression tests for the enabled modules. Note: Python 1.5.2 has no
+  `test_string`, `test_int` or `test_float`; use `test_strop` and `test_struct` instead.
+- Results (2026-12-16, emulated Quadra 650, System 7.6.1):
+  - `test_types`: PASS
+  - `test_exceptions`: PASS
+  - `test_long`: PASS (after building `time`, which needed `<OSUtils.h>` for the Mac timezone code)
+  - `test_strop`: PASS (after building `strop`)
+  - `test_struct`: PASS (after building `struct`)
 - Keep a short log of each test result in this file.
 - Measure memory use and speed on the emulated Quadra 650 (cpulimit matches the
   hardware).
