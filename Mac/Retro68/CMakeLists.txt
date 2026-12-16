@@ -67,10 +67,15 @@ set(PY_CORE_SOURCES
     ${PY}/Python/importdl.c
     ${PY}/Python/frozen.c
     ${PY}/Modules/getbuildinfo.c
+    ${PY}/Modules/posixmodule.c
+    ${PY}/Python/dup2.c
+    ${PY}/Mac/Compat/chdir.c
+    ${PY}/Mac/Compat/mkdir.c
+    ${PY}/Mac/Compat/rmdir.c
     ${PY}/Modules/main.c
 )
 
-add_application(python CONSOLE ${PY_CORE_SOURCES} ${CMAKE_CURRENT_SOURCE_DIR}/builtins.c ${CMAKE_CURRENT_SOURCE_DIR}/macsupport.c ${CMAKE_CURRENT_SOURCE_DIR}/main.c ${CMAKE_CURRENT_SOURCE_DIR}/Python.r)
+add_application(python CONSOLE ${PY_CORE_SOURCES} ${CMAKE_CURRENT_SOURCE_DIR}/builtins.c ${CMAKE_CURRENT_SOURCE_DIR}/macsupport.c ${CMAKE_CURRENT_SOURCE_DIR}/macposix.c ${CMAKE_CURRENT_SOURCE_DIR}/macstubs.c ${CMAKE_CURRENT_SOURCE_DIR}/main.c ${CMAKE_CURRENT_SOURCE_DIR}/Python.r)
 
 target_include_directories(python PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
