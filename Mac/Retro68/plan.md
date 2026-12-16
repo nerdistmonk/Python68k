@@ -61,9 +61,10 @@ Verified facts that the plan depends on:
 Enable only modules that need nothing beyond the core and Retro68's libc/libm. Candidates
 in order:
 
-- `math`, `time`, `struct`, `binascii`, `operator`, `marshal` (already core), `gc` or
-  `cPickle` only if they build without extra work.
-- `regex`/`regexpr`, `array`, `cStringIO`, `md5`, and `rotor` need review.
+- Built so far (all tested on the emulator): `posix`, `time`, `strop`, `struct`, `math`,
+  `binascii`, `operator`, `md5`.
+- Still to decide: `cStringIO`, `cmath`, `regex`/`regexpr`, `array`, `rotor`, `gc`,
+  `cPickle`. Each needs a check for extra dependencies before enabling.
 - Exclude GUSI, Tk, gdbm, zlib, JPEG, and the QuickDraw/Toolbox modules for now.
 
 Each module: add to `builtins.c`'s table, add its source to `CMakeLists.txt`, build with
@@ -98,6 +99,7 @@ Replace each stub with a real implementation, or document why it stays a stub:
   - `test_long`: PASS (after building `time`, which needed `<OSUtils.h>` for the Mac timezone code)
   - `test_strop`: PASS (after building `strop`)
   - `test_struct`: PASS (after building `struct`)
+  - `test_math`, `test_binascii`, `test_operator`, `test_md5`: PASS (after building those modules)
 - Keep a short log of each test result in this file.
 - Measure memory use and speed on the emulated Quadra 650 (cpulimit matches the
   hardware).

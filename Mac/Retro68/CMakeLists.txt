@@ -71,6 +71,11 @@ set(PY_CORE_SOURCES
     ${PY}/Modules/timemodule.c
     ${PY}/Modules/stropmodule.c
     ${PY}/Modules/structmodule.c
+    ${PY}/Modules/mathmodule.c
+    ${PY}/Modules/binascii.c
+    ${PY}/Modules/operator.c
+    ${PY}/Modules/md5module.c
+    ${PY}/Modules/md5c.c
     ${PY}/Python/dup2.c
     ${PY}/Mac/Compat/chdir.c
     ${PY}/Mac/Compat/mkdir.c
