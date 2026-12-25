@@ -112,9 +112,9 @@ set(PY_CORE_SOURCES
     ${PY}/Modules/main.c
 )
 
-add_application(python CONSOLE ${PY_CORE_SOURCES} ${CMAKE_CURRENT_SOURCE_DIR}/builtins.c ${CMAKE_CURRENT_SOURCE_DIR}/macsupport.c ${CMAKE_CURRENT_SOURCE_DIR}/macposix.c ${CMAKE_CURRENT_SOURCE_DIR}/macstubs.c ${CMAKE_CURRENT_SOURCE_DIR}/main.c ${CMAKE_CURRENT_SOURCE_DIR}/socket/macsocket.c ${PY}/Modules/socketmodule.c ${PY}/Modules/selectmodule.c ${CMAKE_CURRENT_SOURCE_DIR}/Python.r)
+add_application(python CONSOLE ${PY_CORE_SOURCES} ${CMAKE_CURRENT_SOURCE_DIR}/builtins.c ${CMAKE_CURRENT_SOURCE_DIR}/macsupport.c ${CMAKE_CURRENT_SOURCE_DIR}/macposix.c ${CMAKE_CURRENT_SOURCE_DIR}/macstubs.c ${CMAKE_CURRENT_SOURCE_DIR}/main.c ${CMAKE_CURRENT_SOURCE_DIR}/socket/macsocket.c ${CMAKE_CURRENT_SOURCE_DIR}/socket/_socketmodule.c ${PY}/Modules/selectmodule.c ${CMAKE_CURRENT_SOURCE_DIR}/Python.r)
 
-set_source_files_properties(${PY}/Modules/socketmodule.c ${PY}/Modules/selectmodule.c PROPERTIES
+set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/socket/_socketmodule.c ${PY}/Modules/selectmodule.c PROPERTIES
     COMPILE_OPTIONS "-include;${CMAKE_CURRENT_SOURCE_DIR}/socket/macsocket_compat.h")
 
 target_include_directories(python PRIVATE

@@ -114,7 +114,10 @@ Deploy to the shared folder:
    because it finds `Lib` from its own folder.
 2. Copy `Lib` with CR converted to LF.
 3. Copy `Mac/Lib/MACFS.py` into `Lib` (LF). Needed by `tempfile`, `py_compile`, `binhex`.
-4. Launch through AppleBridge: `LAUNCH:Unix:Python152:PythonR68`.
+4. Copy `Mac/Retro68/Lib/socket.py` into `Lib`. The built-in module is `_socket`; this
+   wrapper is `socket`, and provides `makefile()` and `dup()`, which MacTCP sockets
+   cannot do in C.
+5. Launch through AppleBridge: `LAUNCH:Unix:Python152:PythonR68`.
 
 Deploy helpers are in `tools/` (`mkshared.py`, `stage_inside.py`, `crlf2lf.py`,
 `stage_dnr.py` for a single app, `macbinary.py`, `ab.py` and `snap.py` for the
