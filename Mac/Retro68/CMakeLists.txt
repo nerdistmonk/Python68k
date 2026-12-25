@@ -112,7 +112,11 @@ set(PY_CORE_SOURCES
     ${PY}/Modules/main.c
 )
 
-add_application(python CONSOLE ${PY_CORE_SOURCES} ${CMAKE_CURRENT_SOURCE_DIR}/builtins.c ${CMAKE_CURRENT_SOURCE_DIR}/macsupport.c ${CMAKE_CURRENT_SOURCE_DIR}/macposix.c ${CMAKE_CURRENT_SOURCE_DIR}/macstubs.c ${CMAKE_CURRENT_SOURCE_DIR}/main.c ${CMAKE_CURRENT_SOURCE_DIR}/socket/macsocket.c ${CMAKE_CURRENT_SOURCE_DIR}/socket/_socketmodule.c ${PY}/Modules/selectmodule.c ${CMAKE_CURRENT_SOURCE_DIR}/Python.r)
+add_application(python CONSOLE ${PY_CORE_SOURCES} ${CMAKE_CURRENT_SOURCE_DIR}/builtins.c ${CMAKE_CURRENT_SOURCE_DIR}/macsupport.c ${CMAKE_CURRENT_SOURCE_DIR}/macposix.c ${CMAKE_CURRENT_SOURCE_DIR}/macstubs.c ${CMAKE_CURRENT_SOURCE_DIR}/main.c ${CMAKE_CURRENT_SOURCE_DIR}/socket/macsocket.c ${CMAKE_CURRENT_SOURCE_DIR}/socket/_socketmodule.c ${PY}/Modules/selectmodule.c ${CMAKE_CURRENT_SOURCE_DIR}/termy/termy_client.c ${CMAKE_CURRENT_SOURCE_DIR}/termy/termy_console.c ${CMAKE_CURRENT_SOURCE_DIR}/termy/termy_line.c ${CMAKE_CURRENT_SOURCE_DIR}/Python.r)
+
+# the ArLeeTermy add-on (copied from nerdistmonk/ArLeeTermy, addon/) takes over
+# the console's input and output when ArLeeTermy is running
+set_target_properties(python PROPERTIES LINK_FLAGS "-Wl,--wrap=_consolewrite -Wl,--wrap=_consoleread")
 
 set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/socket/_socketmodule.c ${PY}/Modules/selectmodule.c PROPERTIES
     COMPILE_OPTIONS "-include;${CMAKE_CURRENT_SOURCE_DIR}/socket/macsocket_compat.h")

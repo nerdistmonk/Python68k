@@ -18,22 +18,22 @@ starting from ssheven). Resume with the shutdown problem below.
 
 Seen on the emulator:
 
-- Python does not quit when the Mac shuts down ("the application PythonR68 could not
-  quit"), so the shut down is cancelled. Reproduced again on 2026-12-25, with Python
-  idle at its prompt.
+- Python does not quit when the Mac shuts down **if ArLeeTermy is not running**
+  ("the application PythonR68 could not quit"), so the shut down is cancelled.
+  With ArLeeTermy it quits properly (see [`completed.md`](completed.md)).
 
-  Cause (from the source, fix not yet tried): `Python.r` says `notHighLevelEventAware`,
-  and Retro68's console (`Console/retro/ConsoleWindow.cc`) has no menu and ignores
-  high-level events, so the quit request never arrives.
+  Cause (from the source): Retro68's console
+  (`Console/retro/ConsoleWindow.cc`) has no menu and ignores high-level events,
+  so the quit request never arrives.
 
-  Proposed fix, without changing Retro68 (not yet approved by the owner): set
-  `isHighLevelEventAware`; install a `kAEQuitApplication` handler that leads to
-  `Py_Exit(0)`; link with `-Wl,--wrap=_ZN5retro7Console4IdleEv` and, in the wrapper,
-  handle high-level events until some other event is pending (`EventAvail`), so the
-  console's own `WaitNextEvent` cannot swallow them. This depends on a Retro68 internal
-  name; if it changes, the fix may silently stop working. It would only work while Python
-  waits for typing, not while a script is busy. The alternative is replacing the console
-  (perhaps with ArLeeTermy later).
+  Proposed fix for the old console window, without changing Retro68 (not yet
+  approved by the owner): install a `kAEQuitApplication` handler that leads to
+  `Py_Exit(0)`; link with `-Wl,--wrap=_ZN5retro7Console4IdleEv` and, in the
+  wrapper, handle high-level events until some other event is pending
+  (`EventAvail`), so the console's own `WaitNextEvent` cannot swallow them. This
+  depends on a Retro68 internal name; if it changes, the fix may silently stop
+  working. It would only work while Python waits for typing, not while a script
+  is busy.
 
 Found by reading the code, not yet reproduced:
 

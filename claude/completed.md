@@ -70,6 +70,16 @@ Full `regrtest` run of 63 tests, comparing output, after the `makefile()` fix:
 - 20 skipped. 19 are for modules this build does not have. `test_grammar` was skipped
   because of how the run was started (see Testing in `plan.md`).
 
+## ArLeeTermy
+
+When `nerdistmonk/ArLeeTermy` is running, Python uses a window there instead of
+Retro68's console. `Mac/Retro68/termy/` is a copy of its `addon/` folder; change
+it there first. `PyErr_CheckSignals` in `macsupport.c` calls `termy_idle()`, and
+Control-C raises `KeyboardInterrupt`.
+Tested on the emulated Quadra: the prompt, indented blocks, `time.sleep`,
+`raise SystemExit`, closing the window of an endless loop, and Shut Down while
+printing.
+
 ## Facts verified
 
 - Retro68 predefines `macintosh`, so the Mac code paths in the core are active.

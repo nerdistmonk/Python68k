@@ -7,6 +7,7 @@
 #include <Files.h>
 #include "Python.h"
 #include "importdl.h"
+#include "termy/termy_client.h"
 
 long getfiletype(char *path)
 {
@@ -35,7 +36,8 @@ int guesstabsize(char *path)
 	return 0;
 }
 
-/* Single-threaded, non-signalling build: the interrupt hooks are no-ops. */
+/* In an ArLeeTermy window, Control-C interrupts. The old console has no such
+   key, and nothing else signals in this single-threaded build. */
 void PyOS_InitInterrupts(void)
 {
 }
@@ -46,11 +48,19 @@ void PyOS_FiniInterrupts(void)
 
 int PyOS_InterruptOccurred(void)
 {
-	return 0;
+	return termy_interrupted();
 }
 
+/* The interpreter calls this often while it runs, so ArLeeTermy gets its turn
+   here. It does nothing when Python is not using an ArLeeTermy window. */
 int PyErr_CheckSignals(void)
 {
+	termy_idle();
+	if (termy_interrupted())
+	{
+		PyErr_SetNone(PyExc_KeyboardInterrupt);
+		return -1;
+	}
 	return 0;
 }
 
