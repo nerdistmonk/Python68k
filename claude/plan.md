@@ -11,12 +11,29 @@ Tcl/Tk 8.0, PIL, img, NumPy) need dynamic loading or static linking, and are dec
 after the built-ins, which are now all present. zlib is not in the reference and is not
 required.
 
+Paused while the owner works on `nerdistmonk/ArLeeTermy` (a terminal window project,
+starting from ssheven). Resume with the shutdown problem below.
+
 ## Known problems
 
 Seen on the emulator:
 
 - Python does not quit when the Mac shuts down ("the application PythonR68 could not
-  quit"), so the shut down is cancelled.
+  quit"), so the shut down is cancelled. Reproduced again on 2026-12-25, with Python
+  idle at its prompt.
+
+  Cause (from the source, fix not yet tried): `Python.r` says `notHighLevelEventAware`,
+  and Retro68's console (`Console/retro/ConsoleWindow.cc`) has no menu and ignores
+  high-level events, so the quit request never arrives.
+
+  Proposed fix, without changing Retro68 (not yet approved by the owner): set
+  `isHighLevelEventAware`; install a `kAEQuitApplication` handler that leads to
+  `Py_Exit(0)`; link with `-Wl,--wrap=_ZN5retro7Console4IdleEv` and, in the wrapper,
+  handle high-level events until some other event is pending (`EventAvail`), so the
+  console's own `WaitNextEvent` cannot swallow them. This depends on a Retro68 internal
+  name; if it changes, the fix may silently stop working. It would only work while Python
+  waits for typing, not while a script is busy. The alternative is replacing the console
+  (perhaps with ArLeeTermy later).
 
 Found by reading the code, not yet reproduced:
 
